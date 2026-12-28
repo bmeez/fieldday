@@ -1,0 +1,13 @@
+{
+  "name": "Field Day: Pocket Golf",
+  "short_name": "Field Day",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b302a",
+  "theme_color": "#10372f",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
