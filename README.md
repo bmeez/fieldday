@@ -91,6 +91,16 @@ Line up the lanterns and roll across the wooden bridges. Only the ducks get a fr
 
 </details>
 
+### 🎧 On the clubhouse radio
+
+| Course | Original theme |
+| :--- | :--- |
+| ☀️ Sunny Lakes | **Skipping Stones** · A breezy bossa nova for a morning by the water |
+| 🍁 Maple Hollow | **Cider Waltz** · A little acoustic waltz beneath the maples |
+| 🌙 Moonlit Marsh | **Lantern Drift** · Soft chimes and floating chords for the fireflies |
+
+The title screen keeps its guitar tune, **First Tee**. Open the speaker menu to see the current track or give the ducks a solo.
+
 ### 🌱 Bring the course home
 
 Download the [game files](https://github.com/bmeez/fieldday/archive/refs/heads/main.zip), unzip them, and open `index.html` in your browser. The game, music, and pond sounds all work offline.
