@@ -7,10 +7,10 @@
 <h2 align="center"><a href="https://bmeez.github.io/fieldday/">⛳ Play Field Day</a></h2>
 
 <p align="center">
-  Nine holes &nbsp;·&nbsp; Par 31 &nbsp;·&nbsp; One very opinionated caddie
+  Three courses &nbsp;·&nbsp; 27 holes &nbsp;·&nbsp; One very opinionated caddie
 </p>
 
-Field Day is a little pixel art golf game for your browser. Start at Sunny Banks, wind your way around Mallard Bend, and see if you can finish under par before Last Light.
+Field Day is a little pixel art golf game for your browser. Pick a nine-hole course and see if you can finish under par. Switch courses from the red restart menu whenever you fancy a change of scenery.
 
 Take your time. The ducks have nowhere to be.
 
@@ -23,8 +23,14 @@ Playing with a keyboard? Aim with <kbd>←</kbd> <kbd>→</kbd>, adjust power wi
 > 🦆 **A tip from your caddie**<br>
 > A full putt rolls about 75 feet on the fairway. The guide dots only show the first 22. If you hear a splash, that's one extra stroke and a very good reason to turn up the duck volume.
 
+### 🗺️ Pick a course
+
+**☀️ Sunny Lakes · Par 31**
+
+The original lakeside round, from Sunny Banks to Last Light.
+
 <details>
-  <summary><strong>📋 Peek at the scorecard</strong></summary>
+  <summary>Peek at the Sunny Lakes scorecard</summary>
 
 | # | Hole | Par |
 | ---: | :--- | ---: |
@@ -38,6 +44,50 @@ Playing with a keyboard? Aim with <kbd>←</kbd> <kbd>→</kbd>, adjust power wi
 | 08 | Needle Thread | 4 |
 | 09 | Last Light | 5 |
 | | **Total** | **31** |
+
+</details>
+
+**🍁 Maple Hollow · Par 32**
+
+Follow the falling leaves through narrow fairways. Watch out for the bunker on Red Squirrel.
+
+<details>
+  <summary>Peek at the Maple Hollow scorecard</summary>
+
+| # | Hole | Par |
+| ---: | :--- | ---: |
+| 01 | Cider Run | 2 |
+| 02 | Red Squirrel | 3 |
+| 03 | Pumpkin Pie | 3 |
+| 04 | Orchard Loop | 4 |
+| 05 | Fox Trail | 3 |
+| 06 | Acorn Bend | 4 |
+| 07 | The Harvest | 4 |
+| 08 | Copper Kettle | 4 |
+| 09 | Bonfire Bend | 5 |
+| | **Total** | **32** |
+
+</details>
+
+**🌙 Moonlit Marsh · Par 34**
+
+Line up the lanterns and roll across the wooden bridges. Only the ducks get a free swim.
+
+<details>
+  <summary>Peek at the Moonlit Marsh scorecard</summary>
+
+| # | Hole | Par |
+| ---: | :--- | ---: |
+| 01 | Boardwalk | 2 |
+| 02 | Glow Worm | 3 |
+| 03 | Blue Heron | 3 |
+| 04 | Stargazer | 4 |
+| 05 | Night Ferry | 4 |
+| 06 | Moon Pool | 4 |
+| 07 | Willow Wisp | 4 |
+| 08 | Twin Lanterns | 5 |
+| 09 | Midnight | 5 |
+| | **Total** | **34** |
 
 </details>
 

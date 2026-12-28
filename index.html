@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Field Day: Pocket Golf – Free Pixel Art Mini Golf Game</title>
-<meta name="description" content="Play nine holes of pixel art mini golf in your browser. Putt past ponds and bunkers, listen to the ducks, and try to beat par 31 on your phone or computer.">
+<meta name="description" content="Play 27 holes of pixel art mini golf across three courses. Putt past ponds, through autumn woods and over moonlit bridges on your phone or computer.">
 <meta name="theme-color" content="#10372f">
 <meta name="apple-mobile-web-app-title" content="Field Day">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field Day">
 <meta property="og:title" content="Field Day · Pocket Golf">
-<meta property="og:description" content="Nine holes, a lakeside course and a duck watching your every putt. Can you beat par 31?">
+<meta property="og:description" content="Three courses, 27 holes and a duck watching your every putt.">
 <meta property="og:url" content="https://bmeez.github.io/fieldday/">
 <meta property="og:image" content="https://bmeez.github.io/fieldday/field-day.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Field Day Pocket Golf in pixel lettering above a lakeside green with a red flag, a golf ball and a duck.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Field Day · Pocket Golf">
-<meta name="twitter:description" content="Play a free round of pixel art mini golf. Nine holes, one curious duck and a par of 31.">
+<meta name="twitter:description" content="Play a free round of pixel art mini golf. Three courses, 27 holes and one curious duck.">
 <meta name="twitter:image" content="https://bmeez.github.io/fieldday/field-day.png">
 <meta name="twitter:image:alt" content="A pixel art duck watches a golf ball beside a red flag on a lakeside green.">
 <script type="application/ld+json">
@@ -39,7 +39,7 @@
  "name":"Field Day: Pocket Golf",
  "url":"https://bmeez.github.io/fieldday/",
  "image":"https://bmeez.github.io/fieldday/field-day.png",
- "description":"A free, single-player pixel art mini golf game with nine holes and a par of 31.",
+ "description":"A free, single-player pixel art mini golf game with three nine-hole courses.",
  "genre":"Mini golf",
  "gamePlatform":"Web browser",
  "playMode":"https://schema.org/SinglePlayer",
@@ -193,7 +193,7 @@ dialog{overscroll-behavior:contain;max-height:92dvh}
  dialog h2{font-size:20px;margin:0 0 5px}
  dialog p{margin:8px 0}
  dialog th,dialog td{padding-block:3px}
- dialog:has(table) button:last-child{position:sticky;bottom:0}
+ dialog:has(table) button:only-of-type{position:sticky;bottom:0}
  dialog:has(.danger) button{position:static}
 }
 
@@ -210,6 +210,17 @@ body:has(.about[open]) main{margin:auto}
  main:has(.opening){width:min(calc(100vw - 24px),max(290px,calc((100dvh - 230px)*.7105)))}
  .opening canvas{max-height:calc(100dvh - 230px)}
 }
+
+dialog button.pick{grid-template-columns:64px 1fr;gap:14px;padding:10px;text-align:left;font-size:clamp(16px,4.5vw,21px);background:#215d47}
+.pick svg{background:#68c8d6;width:100%}
+.pick span{justify-self:start}
+.pick small{margin:6px 0 0;font:600 14px "Segoe UI",sans-serif;color:#fff5cf;text-transform:none}
+dialog button.pick:nth-of-type(2){background:#933e28;--shine:#de7f42;--shade:#652c24}
+.pick:nth-of-type(2) svg{background:#ee8a48}
+dialog button.pick:nth-of-type(3){background:#3f3773;--shine:#8070ba;--shade:#282350}
+.pick:nth-of-type(3) svg{background:#6759a1}
+.pick:hover{filter:brightness(1.16)}
+@media(max-height:440px){dialog button.pick{grid-template-columns:43px 1fr;padding:6px;font-size:16px}.pick small{margin:1px 0 0}}
 </style>
 <main><div class="game opening" aria-label="Field Day">
 <canvas width="480" height="270" tabindex="-1" aria-label="Golf course. Drag back anywhere to shoot or use arrow keys and space."></canvas>
@@ -222,7 +233,7 @@ body:has(.about[open]) main{margin:auto}
 <div><small><span id="hole"></span> · Par <span id="par"></span></small><div id="name"></div></div></div>
 <nav>
 <button id="card" aria-label="Scorecard" title="Scorecard"><svg viewBox="0 0 16 16"><path d="M2 2h12v13H2z"/><path fill="#fff6ce" d="M4 4h8v9H4z"/><path fill="#eb674e" d="M5 1h6v4H5z"/><path d="M5 7h4v1H5zm5 0h1v1h-1zm-5 3h4v1H5zm5 0h1v1h-1z"/></svg></button>
-<button id="reset" aria-label="Restart hole or course" title="Restart hole or course"><svg viewBox="0 0 16 16"><path d="M1 2h2v2h1V3h2V2h5v1h2v2h1v2h1v4h-1v2h-2v1H6v-1H4v-2h3v1h4v-1h1V6h-1V5H6v1H5v1h3v2H1z"/></svg></button>
+<button id="reset" aria-label="Restart or change course" title="Restart or change course"><svg viewBox="0 0 16 16"><path d="M1 2h2v2h1V3h2V2h5v1h2v2h1v2h1v4h-1v2h-2v1H6v-1H4v-2h3v1h4v-1h1V6h-1V5H6v1H5v1h3v2H1z"/></svg></button>
 <button id="sound" aria-label="Sound settings" title="Sound settings"><svg viewBox="0 0 16 16"><path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/><path id="waves"/></svg></button>
 <button id="help" aria-label="How to play" title="How to play"><svg viewBox="0 0 16 16"><path d="M5 1h6v1h2v5h-2v1h-1v1H9v1H6V7h2V6h2V4H6v2H3V2h2zM6 12h3v3H6z"/></svg></button>
 </nav>
@@ -233,7 +244,7 @@ body:has(.about[open]) main{margin:auto}
 </div>
 <details class="about">
 <summary>About Field Day</summary>
-<p>Field Day: Pocket Golf is a free pixel art mini golf game you can play in your browser. Follow the lakeshore from Sunny Banks to Last Light and see if you can finish all nine holes in fewer than 31 strokes.</p>
+<p>Field Day: Pocket Golf is a free pixel art mini golf game you can play in your browser. Choose from three nine-hole courses. Follow the shore at Sunny Lakes, thread the autumn fairways of Maple Hollow or cross the wooden bridges of Moonlit Marsh.</p>
 <p>Drag back anywhere on the course and release to putt. The longer you pull, the farther the ball rolls. Sand slows you down, trees can bounce the ball back, and a splash adds a penalty stroke. On a keyboard, use the arrow keys to aim and adjust power, then press Space to putt.</p>
 <p>Play on your phone, tablet or computer. The sound menu lets you set the music, ducks, wind and golf effects separately.</p>
 </details>
@@ -245,7 +256,7 @@ const $=s=>document.querySelector(s), canvas=$('canvas'),c=canvas.getContext('2d
 bg.width=480;bg.height=270
 let g=bg.getContext('2d')
 // Name, par, fairway centerline, ponds and bunkers. Ellipses use center and radii.
-const courses=[
+const original=[
 ['Sunny Banks',2,[[80,187],[183,151],[287,113],[392,88]],[[300,255,107,85],[200,0,81,65]],[[166,103,33,17],[348,136,27,14]]],
 ['Dogleg Daisy',3,[[62,118],[155,190],[280,202],[394,91]],[[228,51,97,100],[418,261,73,74]],[[315,144,20,21],[118,209,25,12]]],
 ['The Narrows',3,[[62,205],[172,119],[250,101],[338,166],[419,170]],[[244,245,88,106],[265,0,111,69]],[[125,89,22,13],[384,126,25,16]]],
@@ -256,6 +267,80 @@ const courses=[
 ['Needle Thread',4,[[56,131],[142,197],[235,165],[274,76],[375,86],[420,177]],[[151,34,84,112],[343,261,67,122]],[[225,215,24,15],[333,51,17,16]]],
 ['Last Light',5,[[58,204],[127,86],[220,91],[261,190],[358,203],[414,74]],[[161,244,62,109],[320,40,64,106]],[[73,121,14,24],[201,52,24,13],[305,167,17,13],[407,211,18,11]]]
 ]
+// Each hole lists its name, par, fairway, ponds, sand and optional bridge endpoints with deck width.
+const maple=[
+ ['Cider Run',2,[[61,87],[230,179],[411,188]],[[299,20,105,104],[90,265,94,90]],[[200,99,32,15],[321,224,36,14]]],
+ ['Red Squirrel',3,[[57,177],[161,69],[304,65],[420,164]],[[233,227,114,118]],[[96,71,24,21],[352,147,18,22]]],
+ ['Pumpkin Pie',3,[[80,210],[192,175],[266,65],[409,100]],[[112,50,102,90],[372,238,122,93]],[[238,195,27,17],[326,106,25,22]]],
+ ['Orchard Loop',4,[[70,91],[151,210],[340,199],[410,70],[248,64]],[[259,132,104,40]],[[116,196,19,23],[405,166,21,20]]],
+ ['Fox Trail',3,[[52,119],[176,202],[283,71],[421,144]],[[209,0,57,106],[286,273,61,112]],[[125,119,39,23],[365,171,21,31]]],
+ ['Acorn Bend',4,[[63,201],[73,78],[239,73],[284,206],[412,169]],[[162,211,76,96],[406,6,107,109]],[[205,32,33,14],[333,155,19,30]]],
+ ['The Harvest',4,[[62,144],[149,66],[268,167],[379,208],[411,73]],[[188,258,68,102],[332,27,76,99]],[[215,75,18,20],[318,219,21,16]]],
+ ['Copper Kettle',4,[[62,76],[107,207],[306,219],[413,118],[280,60]],[[238,139,104,46],[474,263,68,79]],[[75,166,19,26],[347,128,19,23]]],
+ ['Bonfire Bend',5,[[59,209],[157,183],[175,59],[306,68],[328,205],[427,133]],[[57,43,74,100],[239,224,55,119],[454,35,98,53]],[[118,109,21,33],[275,27,29,15],[389,218,25,20]]]
+]
+const marsh=[
+ ['Boardwalk',2,[[55,135],[246,135],[424,135]],[[222,132,87,205]],[[95,81,29,16],[354,184,31,19]],[[123,135,322,135,27]]],
+ ['Glow Worm',3,[[66,197],[184,75],[314,75],[416,193]],[[244,176,79,170]],[[101,98,17,25],[391,91,23,20]],[[148,75,337,75,22]]],
+ ['Blue Heron',3,[[64,66],[179,181],[323,204],[412,89]],[[123,131,44,166],[302,22,102,102]],[[231,151,27,17],[379,206,18,22]],[[70,72,179,181,21]]],
+ ['Stargazer',4,[[55,122],[151,203],[249,106],[348,65],[418,193]],[[200,155,41,201],[330,251,81,100]],[[95,191,22,16],[387,61,19,21]],[[145,209,255,100,20]]],
+ ['Night Ferry',4,[[64,198],[202,198],[216,63],[397,63],[411,197]],[[218,134,293,37]],[[139,241,31,15],[301,24,40,11]],[[194,218,218,44,20],[395,44,413,216,19]]],
+ ['Moon Pool',4,[[61,82],[206,83],[327,202],[408,140],[385,60]],[[270,135,57,175],[76,237,101,86]],[[141,45,25,19],[363,149,15,19]],[[196,73,337,212,18]]],
+ ['Willow Wisp',4,[[61,201],[158,76],[295,76],[338,197],[425,96]],[[224,109,54,196],[444,236,58,74]],[[97,79,21,20],[362,110,18,21]],[[146,76,299,76,16]]],
+ ['Twin Lanterns',5,[[60,97],[141,194],[235,194],[271,77],[373,77],[424,203]],[[188,129,36,182],[324,134,35,176]],[[63,186,22,22],[415,70,17,24]],[[131,194,246,194,17],[262,77,384,77,17]]],
+ ['Midnight',5,[[53,205],[133,74],[258,74],[226,202],[367,202],[422,67]],[[193,77,37,220],[313,202,40,216]],[[66,95,18,25],[411,199,19,22]],[[125,74,251,74,15],[216,202,377,202,15]]]
+]
+const club=[
+ {name:'Sunny Lakes',style:'Classic',holes:original},
+ {name:'Maple Hollow',style:'Narrow fairways',holes:maple},
+ {name:'Moonlit Marsh',style:'Tight bridges',holes:marsh}
+]
+let course=0,courses=original,bridges=[]
+const parFor=holes=>holes.reduce((sum,h)=>sum+h[1],0)
+const fairwayWidth=()=>course===1?32:46
+// Return the plank color on the deck, or null off it. Rendering and ball physics share this boundary.
+function deck(x,y){
+ for(const [a,b,dx,dy,w] of bridges){
+ const u=dx-a,v=dy-b,len=Math.hypot(u,v)
+ const along=((x-a)*u+(y-b)*v)/len,across=Math.abs((y-b)*u-(x-a)*v)/len
+ if(along<0||along>len||across>w/2)continue
+ if(across>w/2-2)return '#663e48'
+ if(across>w/2-3)return '#ffcd80'
+ return along%6<1?'#a26553':along%12<6?'#eda964':'#d99058'
+ }
+ return null
+}
+const palettes=[{},{
+ '#469855':'#ab6338','#65ae51':'#bb883b','#88c855':'#d9ab4e','#a5d85e':'#c5cc59','#afde65':'#d5d864','#c3e879':'#e1ed8a',
+ '#196244':'#933539','#318446':'#ce5030','#60ad42':'#ee743c','#95d453':'#ffac45',
+ '#34713f':'#a3472e','#78a83a':'#e78830','#accc42':'#ffb937','#d9e65e':'#ffdf69',
+ '#21765a':'#833a35','#155543':'#612f36','#216b4b':'#ab4434','#3a9b59':'#d8582f','#6fc15e':'#ff8a43',
+ '#2aabbc':'#468e94','#3dbfc6':'#64acac','#59d1cc':'#7ccebc'
+},{
+ '#469855':'#293262','#65ae51':'#36507c','#88c855':'#467998','#a5d85e':'#5698a2','#afde65':'#60a8aa','#c3e879':'#88d9c8','#80c653':'#387c91',
+ '#196244':'#1d1e47','#318446':'#35306c','#60ad42':'#56498d','#95d453':'#8272be',
+ '#34713f':'#292050','#78a83a':'#473071','#accc42':'#87549c','#d9e65e':'#c483c7',
+ '#21765a':'#242751','#155543':'#171c42','#216b4b':'#343569','#3a9b59':'#465184','#6fc15e':'#797dc0',
+ '#2aabbc':'#172454','#3dbfc6':'#223979','#59d1cc':'#33589a','#a2eee0':'#699fd8','#ffe69a':'#acaff4','#86bd46':'#414379','#b88443':'#403375',
+ '#ffe196':'#dbc0ac','#dfac58':'#a57980','#809e41':'#835b75','#85cf61':'#498892','#258b83':'#182456','#319a87':'#376a88'
+}]
+function season(t){
+ if(!course)return
+ for(let j=0;j<28;j++){
+ let a=t/1150+j*7
+ if(course===1){
+ const x=(j*187+t*.012+10*Math.sin(a))%480,y=(j*79+t*.017)%270
+ const [u,v]=project([x,y])
+ rect(u,v,3,2,j%2?'#d85728':'#f39824');rect(u+1,v-1,1,2,'#ffcd4d')
+ }else{
+ let [x,y]=project([(j*137+22)%480+6*Math.cos(a),(j*67+2)%270+4*Math.sin(a)])
+ c.globalAlpha=.5+.5*Math.sin(a*2)
+ oval(x,y,5,5,'#ffe76021');oval(x,y,2,2,'#fff76b66');rect(x,y,1,1,'#fffbc1')
+ }
+ }
+ c.globalAlpha=1
+}
+
 let i=0,b,tee,pin,route,lakes,sand,shots=0,results=[],seed,aim,moving=false,won=false,fx=[],ducks=[],timer,muted=false,ac
 const rand=()=> (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
 const dist=(a,d)=>Math.hypot(a[0]-d[0],a[1]-d[1])
@@ -271,7 +356,7 @@ function edge(x,y,shapes){
  for(let [a,h,w,r] of shapes)d=Math.min(d,(Math.hypot((x-a)/w,(y-h)/r)-1)*Math.min(w,r))
  return d+2*Math.sin(x*.097+y*.053)+1.6*Math.cos(y*.16-x*.04)
 }
-function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function rect(x,y,w,h,col){g.fillStyle=g===c?col:(palettes[course][col]||col);g.fillRect(Math.round(x),Math.round(y),w,h)}
 function oval(x,y,w,h,col){
  for(let t=-h;t<=h;t++){
  let a=Math.round(w*Math.sqrt(1-t*t/((h+.25)**2)))
@@ -299,10 +384,10 @@ function layout(){
  hud()
 }
 function terrain(){
- seed=234567+i*77;ducks=[]
+ seed=234567+i*77+course*1771;ducks=[]
  g=bg.getContext('2d')
  for(let y=0;y<270;y++)for(let x=0;x<480;x++){
- let l=edge(x,y,lakes),s=edge(x,y,sand),d=lineDist(x,y)+3*Math.sin(.07*x+.035*y)+2*Math.cos(y*.1),p=Math.hypot(x-pin[0],(y-pin[1])*1.25),stripe=Math.floor((x+y*.48)/23)%2,r=rand()
+ let l=edge(x,y,lakes),s=edge(x,y,sand),d=lineDist(x,y)+46-fairwayWidth()+3*Math.sin(.07*x+.035*y)+2*Math.cos(y*.1),p=Math.hypot(x-pin[0],(y-pin[1])*1.25),stripe=Math.floor((x+y*.48)/23)%2,r=rand()
  let color=d>62?'#469855':d>48?'#65ae51':d>44?'#88c855':stripe?'#a5d85e':'#afde65'
  if(p<38)color=p>35?'#80c653':'#c3e879'
  rect(...project([x,y]),1,1,color);if(r<.042)color=d>48?'#ffffff24':'#ffffe426'
@@ -321,7 +406,32 @@ function terrain(){
  rect(x,y,1,2,'#28734b66');rect(x+2,y-1,1,2,'#28734b66')
  if(rand()<.16){rect(x,y-1,3,1,rand()<.5?'#ffce52':'#fff8ce');rect(x+1,y-2,1,2,'#fff1af')}
  }}
- for(let [x,y,w,h] of lakes)ducks.push([Math.min(449,x),Math.max(26,Math.min(242,y))])
+ for(let [x,y,w,h] of lakes){
+ const a=Math.min(449,x),b=Math.max(26,Math.min(242,y))
+ for(let off of [0,48,-48,82,-82]){
+ if(b+off<18||b+off>252||edge(a,b+off,lakes)>-9)continue
+ if(bridges.some(([u,v,r,s])=>b+off>=Math.min(v,s)-19&&b+off<=Math.max(v,s)+19&&a>=Math.min(u,r)-24&&a<=Math.max(u,r)+24))continue
+ ducks.push([a,b+off]);break
+ }
+ }
+ if(bridges.length)for(let y=0;y<270;y++)for(let x=0;x<480;x++){
+ const wood=deck(x,y)
+ if(wood)rect(...project([x,y]),1,1,wood)
+ }
+ // Paired lanterns mark each bridge entrance.
+ for(const [x,y,u,v,w] of bridges){
+ const h=Math.hypot(u-x,v-y)
+ for(const [a,b] of [[x,y],[u,v]])for(const side of [-1,1]){
+ const k=side*(w/2+2)/h
+ const [px,py]=project([a+(v-y)*k,b-(u-x)*k])
+ oval(px,py,4,2,'#16163388')
+ rect(px-2,py-5,5,6,'#59374c')
+ oval(px,py-6,7,7,'#ffb13a29')
+ rect(px-2,py-9,5,5,'#ffad44')
+ rect(px-1,py-8,3,3,'#fffac5')
+ rect(px-3,py-10,7,2,'#3e2942')
+ }
+ }
  trees=[]
  for(let n=0;n<1500;n++){
  let x=Math.floor(rand()*514)-17,y=Math.floor(rand()*315)-4
@@ -371,7 +481,7 @@ function hud(){
  $('#hint').textContent=aim?.touch&&!aim.power?'Release to cancel':aim?'Power '+Math.round(aim.power*100)+'%  ·  '+Math.round(75*aim.power)+' ft roll':moving?'Ball in play':won?'Holed!':portrait?'Drag back anywhere':'Drag back to shoot'
 }
 function start(j){
- i=j;[, ,route,lakes,sand]=courses[i];tee=route[0];pin=route.at(-1)
+ i=j;[, ,route,lakes,sand,bridges=[]]=courses[i];tee=route[0];pin=route.at(-1)
  b=[...tee];shots=0;aim=null;moving=won=false;fx=[];results.length=i
  $('#toast').hidden=true;terrain();hud()
 }
@@ -387,6 +497,7 @@ function splash(x,y,colors,n){
 }
 function draw(t){
  c.drawImage(bg,0,0)
+ season(t)
  for(let duck of ducks){
  let [a,h]=project(duck)
  let x=a+Math.sin(t/4000)*14,y=h+Math.sin(t/680),dir=Math.cos(t/4000)>0?1:-1
@@ -455,9 +566,11 @@ function step(q){
  }
  }
  q[0]=x;q[1]=y;q[2]=u;q[3]=v
- if(edge(x,y,lakes)<0)return 'water'
+ const onBridge=bridges.length>0 && deck(x,y)
+ if(!onBridge&&edge(x,y,lakes)<0)return 'water'
  if(dist(q,pin)<3.9&&s<.88)return 'cup'
- q[4]=s-(edge(x,y,sand)<0?.135:lineDist(x,y)>46?.068:.022)
+ const friction=onBridge ? .022 : edge(x,y,sand)<0 ? .135 : lineDist(x,y)>fairwayWidth() ? .068 : .022
+ q[4]=s-friction
  if(q[4]<=0)return 'rest'
 }
 function shoot(){
@@ -500,7 +613,7 @@ function scorecard(done=false){
  let d=shots-courses[i][1],title=shots===1?'Hole in one!':({'-2':'Eagle!','-1':'Birdie!',0:'Par!',1:'Bogey',2:'Double bogey'})[d]||shots+' strokes'
  let full=results.length===9
  let rows=courses.map(([n,p],j)=>'<tr class="'+(j===i?'active':'')+'"><td><span>'+(j+1)+'</span>'+n+'</td><td>'+p+'</td><td>'+(results[j]??(i===j&&shots?shots:'–'))+'</td></tr>').join('')
- panel('<small>'+(full?'Round complete':done?courses[i][0]:'Field Day')+'</small><h2>'+(full?'Final score · '+relative(total()):done?title:'Scorecard')+'</h2><table aria-label="Scorecard"><thead><tr><th>Hole</th><th>Par</th><th>Strokes</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>Total</th><th>'+courses.reduce((a,r)=>a+r[1],0)+'</th><th>'+ (results.reduce((a,r)=>a+r,0)+(won?0:shots))+'</th></tr></tfoot></table>',won?[[full?'Play again':'Next hole →',()=>start(full?0:i+1)]]:[['Back to course']])
+ panel('<small>'+(club[course].name+(full?' · Round complete':done?' · '+courses[i][0]:''))+'</small><h2>'+(full?'Final score · '+relative(total()):done?title:'Scorecard')+'</h2><table aria-label="Scorecard"><thead><tr><th>Hole</th><th>Par</th><th>Strokes</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>Total</th><th>'+parFor(courses)+'</th><th>'+ (results.reduce((a,r)=>a+r,0)+(won?0:shots))+'</th></tr></tfoot></table>',full?[['Choose a course',chooseCourse],['Play again',()=>start(0)]]:won?[['Next hole →',()=>start(i+1)]]:[['Back to course']])
 }
 dialog.oncancel=e=>{if(won&&dialog.querySelector('table'))e.preventDefault()}
 dialog.onclose=()=>{if(won&&!dialog.open)scorecard(true)}
@@ -509,6 +622,7 @@ function restartMenu(){
  if(won||moving)return
  panel('<h2>Restart</h2><p>Restarting this hole clears only your strokes on '+courses[i][0]+'. Restarting the course clears the entire round.</p>',[
   ['Keep playing'],
+  ['Change course',chooseCourse],
   ['Restart hole',()=>start(i),'danger'],
   ['Restart course',confirmCourseRestart,'danger']
  ])
@@ -520,7 +634,7 @@ function confirmCourseRestart(){
  ])
 }
 $('#reset').onclick=restartMenu
-$('#help').onclick=()=>panel('<h2>How to play</h2><p>Press anywhere on the course and pull back, like a slingshot. A longer pull sends the ball farther. Release to putt. On touch screens, slide back to the starting ring to cancel.</p><p>Dots fade after 22 ft. Use the power readout to judge longer shots. A full putt rolls 75 ft on the fairway. Sand and tall grass slow it down. Tree trunks bounce it back. Water costs one extra stroke and sends you back. Aim to stop within a few feet past the cup. Faster shots roll right over it.</p><p>Use ← → to aim, ↑ ↓ for power, Space to shoot and Esc to cancel. Hold Shift for finer adjustments. The round score counts completed holes against par.</p>',[['Got it']])
+$('#help').onclick=()=>panel('<h2>How to play</h2><p>Press anywhere on the course and pull back, like a slingshot. A longer pull sends the ball farther. Release to putt. On touch screens, slide back to the starting ring to cancel.</p><p>Dots fade after 22 ft. Use the power readout to judge longer shots. A full putt rolls 75 ft on the fairway. Sand and tall grass slow it down. Tree trunks bounce it back. Water costs one extra stroke and sends you back. On Moonlit Marsh, putt along the wooden bridges to cross the water. Aim to stop within a few feet past the cup. Faster shots roll right over it.</p><p>Use ← → to aim, ↑ ↓ for power, Space to shoot and Esc to cancel. Hold Shift for finer adjustments. The round score counts completed holes against par.</p>',[['Got it']])
 const levels={Music:46,Ducks:29,Wind:6,Effects:60}
 const buses={},clips={}
 let nextDuck=0
@@ -569,7 +683,7 @@ function unlock(){
  if(ac.state==='suspended')ac.resume()
 }
 function wildlife(){
- if(!ac||!clips.duck||ac.currentTime<nextDuck)return
+ if(!ducks.length||!ac||!clips.duck||ac.currentTime<nextDuck)return
  let [x]=project(ducks[Math.floor(Math.random()*ducks.length)])
  play(Math.random()<.5?'duck':'pair','Ducks',.88,(x/canvas.width-.5)*1.4,.91+Math.random()*.18)
  nextDuck=ac.currentTime+17+Math.random()*25
@@ -619,7 +733,7 @@ document.onkeydown=e=>{
  if(titleOpen){
  if(e.target.tagName==='SUMMARY')return
  if(!e.repeat&&(e.key==='Enter'||e.code==='Space')&&e.target.tagName!=='BUTTON'){
- e.preventDefault();beginRound()
+ e.preventDefault();chooseCourse()
  }
  return
  }
@@ -759,8 +873,29 @@ function titleScene(t){
  rect(x-d,y,2*d+1,1,'#ffffdc');rect(x,y-d,1,2*d+1,'#ffffdc');rect(x-1,y-1,3,3,'#ffffdc')
  }
 }
-function beginRound(){
- if(!titleOpen)return
+function chooseCourse(){
+ unlock()
+ const actions=club.map(({name,holes,style},n)=>[name,()=>{
+ if(!titleOpen&&!won&&(shots||results.length)){
+ panel('<h2>Switch course?</h2><p>Starting '+name+' will clear this round on '+club[course].name+'.</p>',[
+ ['Keep playing'],['Start '+name,()=>beginRound(n),'danger']])
+ }else beginRound(n)
+ },'pick'])
+ panel('<small>Field Day · 9 holes each</small><h2>Choose a course</h2>',[...actions,[titleOpen?'Back':won?'Scorecard':'Keep playing']])
+ if(typeof window==='undefined')return
+ dialog.querySelectorAll('.pick').forEach((btn,n)=>{
+ const {name,style,holes}=club[n]
+ const badge=[
+ '<circle cx="24" cy="15" r="8" fill="#ffdf62"/>',
+ '<path fill="#ffdf68" d="M24 3l4 7 5-2-2 7 6 1-10 8h-2v5h-2v-5h-2L11 16l6-1-2-7 5 2z"/>',
+ '<path fill="#fff5c6" d="M27 5a10 10 0 1 0 7 13A10 10 0 0 1 27 5"/><path fill="white" d="M10 8h3v3h-3zM36 5h2v2h-2zM39 16h2v2h-2z"/>'
+ ][n]
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 40" shape-rendering="crispEdges">'+badge+'<path fill="#132f42" d="M0 34l8-18 8 16 6-5 8 4 11-12 7 12v9H0z"/><path fill="#ffffff55" d="M0 36h48v4H0z"/></svg><span>'+name+'<small>'+style+' · Par '+parFor(holes)+'</small></span>'
+ })
+}
+function beginRound(n=0){
+ course=n;courses=club[n].holes
+ start(0)
  titleOpen=false
  $('.about').open=false
  unlock()
@@ -770,7 +905,7 @@ function beginRound(){
  layout()
  draw(0)
 }
-$('#begin').onclick=beginRound
+$('#begin').onclick=chooseCourse
 
 let prev=0,elapsed=0
 function frame(t){
